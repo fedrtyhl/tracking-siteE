@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Tracking Site</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+        button { padding: 10px 20px; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Tracking Site</h1>
+    <p>This site logs basic visitor data for demo purposes.</p>
+    <button onclick="trackEvent('Button Clicked')">Click Me to Track</button>
+    <button onclick="viewLogs()">View Logs</button>
+
+    <script>
+        // Function to track events
+        function trackEvent(eventName) {
+            const timestamp = new Date().toISOString();
+            const page = window.location.pathname;
+            // In a real app, you'd send this to a server via fetch() or AJAX
+            // For demo, log to console
+            console.log(`Tracked: ${eventName} | Page: ${page} | Time: ${timestamp}`);
+            // Optional: Store in localStorage for persistence
+            let logs = JSON.parse(localStorage.getItem('trackingLogs')) || [];
+            logs.push({ event: eventName, page, timestamp });
+            localStorage.setItem('trackingLogs', JSON.stringify(logs));
+        }
+
+        // Function to view logs (for demo)
+        function viewLogs() {
+            const logs = JSON.parse(localStorage.getItem('trackingLogs')) || [];
+            alert(`Logs:\n${logs.map(log => `${log.event} at ${log.timestamp}`).join('\n')}`);
+        }
+
+        // Auto-track page load
+        window.onload = () => trackEvent('Page Load');
+    </script>
+</body>
+</html>
